@@ -29,3 +29,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -CursorDir "..\naiwa-cursor
 ## 致谢与版权说明
 
 - 奶蛙鼠标指针素材版权归原作者 [65636/naiwa-cursor](https://github.com/65636/naiwa-cursor) 所有。
+
+## Contributors
+
+- [@smashedpotatoleo](https://github.com/smashedpotatoleo)
+- **Gemini** (AI Co-author)
