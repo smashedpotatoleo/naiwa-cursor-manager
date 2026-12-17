@@ -14,7 +14,6 @@ namespace NaiwaCursorManager
         private readonly ToolStripMenuItem _trayToggleSkinItem;
         private readonly ToolStripMenuItem _traySizeMenuItem;
 
-        private readonly Label _skinStatusLabel;
         private readonly RoundedButton _toggleSkinButton;
         private readonly RoundedButton _downloadAssetsButton;
 
@@ -50,7 +49,7 @@ namespace NaiwaCursorManager
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(S(520), S(368));
+            ClientSize = new Size(S(520), S(340));
             BackColor = Color.FromArgb(245, 247, 250);
             Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Regular);
 
@@ -62,7 +61,7 @@ namespace NaiwaCursorManager
             float btnRadius = 6f * _dpiScale;
 
             // Card 1: Skin Toggle
-            var skinCard = CreateCardPanel(new Point(margin, S(20)), new Size(cardWidth, S(128)));
+            var skinCard = CreateCardPanel(new Point(margin, S(20)), new Size(cardWidth, S(100)));
             var skinCardTitle = new Label
             {
                 Text = "鼠标皮肤开关",
@@ -72,20 +71,11 @@ namespace NaiwaCursorManager
                 Location = new Point(S(18), S(14))
             };
 
-            _skinStatusLabel = new Label
-            {
-                Text = "当前状态：检测中...",
-                Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Regular),
-                ForeColor = Color.FromArgb(71, 85, 105),
-                AutoSize = true,
-                Location = new Point(S(18), S(44))
-            };
-
             _toggleSkinButton = new RoundedButton
             {
                 Text = "开启奶蛙皮肤",
                 Size = new Size(S(260), S(38)),
-                Location = new Point(S(18), S(74)),
+                Location = new Point(S(18), S(46)),
                 CornerRadius = btnRadius,
                 Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold)
             };
@@ -95,7 +85,7 @@ namespace NaiwaCursorManager
             {
                 Text = "下载素材",
                 Size = new Size(S(120), S(38)),
-                Location = new Point(S(294), S(74)),
+                Location = new Point(S(294), S(46)),
                 CornerRadius = btnRadius,
                 Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Regular),
                 Visible = false
@@ -111,12 +101,11 @@ namespace NaiwaCursorManager
             _downloadAssetsButton.Click += OnDownloadAssetsClick;
 
             skinCard.Controls.Add(skinCardTitle);
-            skinCard.Controls.Add(_skinStatusLabel);
             skinCard.Controls.Add(_toggleSkinButton);
             skinCard.Controls.Add(_downloadAssetsButton);
 
             // Card 2: Cursor Size Slider
-            var sizeCard = CreateCardPanel(new Point(margin, S(164)), new Size(cardWidth, S(138)));
+            var sizeCard = CreateCardPanel(new Point(margin, S(136)), new Size(cardWidth, S(138)));
             var sizeCardTitle = new Label
             {
                 Text = "鼠标指针大小",
@@ -188,7 +177,7 @@ namespace NaiwaCursorManager
                 AutoSize = true,
                 ForeColor = Color.FromArgb(71, 85, 105),
                 Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Regular),
-                Location = new Point(margin, S(322))
+                Location = new Point(margin, S(294))
             };
 
             Controls.Add(skinCard);
@@ -364,8 +353,6 @@ namespace NaiwaCursorManager
 
                 if (enabled)
                 {
-                    _skinStatusLabel.Text = "当前状态：奶蛙皮肤已开启 (NaiwaCursors)";
-                    _skinStatusLabel.ForeColor = Color.FromArgb(22, 163, 74);
                     _toggleSkinButton.Text = "关闭奶蛙皮肤（恢复默认）";
                     _toggleSkinButton.SetThemeColors(
                         Color.FromArgb(239, 68, 68),
@@ -378,8 +365,6 @@ namespace NaiwaCursorManager
                 }
                 else
                 {
-                    _skinStatusLabel.Text = "当前状态：Windows 默认指针";
-                    _skinStatusLabel.ForeColor = Color.FromArgb(100, 116, 139);
                     _toggleSkinButton.Text = "开启奶蛙皮肤";
                     _toggleSkinButton.SetThemeColors(
                         Color.FromArgb(34, 197, 94),
