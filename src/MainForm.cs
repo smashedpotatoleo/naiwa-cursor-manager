@@ -188,31 +188,12 @@ namespace NaiwaCursorManager
                 AutoSize = true,
                 ForeColor = Color.FromArgb(71, 85, 105),
                 Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Regular),
-                Location = new Point(margin, S(324))
+                Location = new Point(margin, S(322))
             };
-
-            var hideToTrayButton = new RoundedButton
-            {
-                Text = "最小化到托盘",
-                Size = new Size(S(134), S(34)),
-                Location = new Point(ClientSize.Width - margin - S(134), S(318)),
-                CornerRadius = btnRadius,
-                Font = new Font("Microsoft YaHei UI", 9f, FontStyle.Regular)
-            };
-            hideToTrayButton.SetThemeColors(
-                Color.FromArgb(226, 232, 240),
-                Color.FromArgb(203, 213, 225),
-                Color.FromArgb(186, 198, 214),
-                Color.FromArgb(30, 41, 59),
-                false,
-                Color.Transparent
-            );
-            hideToTrayButton.Click += (s, e) => HideToTray(false);
 
             Controls.Add(skinCard);
             Controls.Add(sizeCard);
             Controls.Add(_closeToTrayCheckBox);
-            Controls.Add(hideToTrayButton);
 
             // System Tray Menu
             _trayMenu = new ContextMenuStrip();

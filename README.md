@@ -28,5 +28,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -CursorDir "..\naiwa-cursor
 
 ## 致谢与版权说明
 
+- 本项目为独立开发的**第三方配套管理工具**，与原作者仓库无官方隶属关系。
 - 奶蛙鼠标指针素材版权归原作者 [65636/naiwa-cursor](https://github.com/65636/naiwa-cursor) 所有。
-- 本仓库仅包含管理器源代码（MIT License），不包含原作者的光标图片/素材文件；如需打包一体式独立版，请在本地编译时通过 `-CursorDir` 指定素材目录。
+- 本仓库及公开 Release 仅包含管理器原创源代码与轻量可执行文件（MIT License），**不包含也不二次分发原作者的任何光标或图片素材**；程序内的“下载素材”功能会直接从原作者 GitHub 仓库拉取文件到用户本地。如需在本地自用打包一体式独立版，可通过 `-CursorDir` 指定本地素材目录。
