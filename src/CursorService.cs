@@ -70,6 +70,30 @@ namespace NaiwaCursorManager
             return level;
         }
 
+        private const string AppSettingsKeyPath = @"Software\NaiwaCursorManager";
+
+        public static bool GetCloseToTraySetting()
+        {
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(AppSettingsKeyPath, false))
+            {
+                if (key == null) return true;
+                object val = key.GetValue("CloseToTray");
+                if (val is int) return ((int)val) != 0;
+                return true;
+            }
+        }
+
+        public static void SetCloseToTraySetting(bool enabled)
+        {
+            using (RegistryKey key = Registry.CurrentUser.CreateSubKey(AppSettingsKeyPath))
+            {
+                if (key != null)
+                {
+                    key.SetValue("CloseToTray", enabled ? 1 : 0, RegistryValueKind.DWord);
+                }
+            }
+        }
+
         public static bool IsNaiwaEnabled()
         {
             using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Control Panel\Cursors", false))

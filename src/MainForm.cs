@@ -173,11 +173,15 @@ namespace NaiwaCursorManager
             _closeToTrayCheckBox = new CheckBox
             {
                 Text = "关闭窗口时最小化到任务栏托盘",
-                Checked = true,
+                Checked = CursorService.GetCloseToTraySetting(),
                 AutoSize = true,
                 ForeColor = Color.FromArgb(71, 85, 105),
                 Font = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Regular),
                 Location = new Point(margin, S(294))
+            };
+            _closeToTrayCheckBox.CheckedChanged += (s, e) =>
+            {
+                try { CursorService.SetCloseToTraySetting(_closeToTrayCheckBox.Checked); } catch { }
             };
 
             Controls.Add(skinCard);
